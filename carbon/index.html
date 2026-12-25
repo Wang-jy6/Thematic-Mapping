@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>全球碳排放分布图 · 世界专题地图集</title>
+<title>全球碳排放分布图</title>
+<meta name="source" content="Our World in Data, Global Carbon Budget (2000–2024), https://github.com/owid/co2-data · Natural Earth 1:50m · 化石燃料与工业二氧化碳排放，不含土地利用变化">
+<meta name="description" content="全球碳排放分布图（2000—2024 年），Equal Earth 等积投影，中央经线 0°。">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#232f32;--sub:#5b6769;--line:#d6d6cc;--paper:#faf9f4;--accent:#086957;--wash:#e3eee8;--song:"Songti SC",STSong,"Noto Serif CJK SC",SimSun,serif;--num:Georgia,"Times New Roman",var(--song);--sans:"PingFang SC","Microsoft YaHei",sans-serif}
@@ -9,16 +11,10 @@ button,a,select,input,summary{cursor:pointer;touch-action:manipulation;color:inh
 button{font:inherit;background:none;border:0;padding:0}button:hover,a:hover,summary:hover{color:var(--accent)}
 a{text-decoration:none}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 [hidden]{display:none!important}
-header,.brand,.right,.name,.switch,.heading,.actions,.key,.group,.legend,.timeline,.summary,.rhead,.rule,.foot,.credits,.choice{display:flex;align-items:center}
-header,.heading,.legend,.rhead,.rule,.foot{justify-content:space-between}
-header{height:58px;border-bottom:1px solid #697372;gap:8px}
-.brand{font:700 18px var(--song);letter-spacing:.11em;gap:10px}
-.brand svg{width:31px;height:31px}
-.range{font:14px var(--num);letter-spacing:.12em;border-left:1px solid #a3aba8;padding-left:16px;margin-left:6px;color:var(--sub)}
-.right{font-size:13px;gap:22px;color:var(--sub)}.right a.current{font-weight:bold;color:var(--accent)}.right a.current:before{content:"";width:6px;height:6px;display:inline-block;background:currentColor;border-radius:50%;vertical-align:2px;margin-right:7px}
-.right button,.right a{white-space:nowrap}.right button svg{width:16px;vertical-align:-3px;margin-right:6px}
+.name,.switch,.heading,.actions,.key,.group,.legend,.timeline,.summary,.rhead,.rule,.choice{display:flex;align-items:center}
+.heading,.legend,.rhead,.rule{justify-content:space-between}
 .heading{gap:20px;padding:22px 0 20px}
-.name{gap:17px}.num{color:var(--accent);font:italic 36px/1 var(--num);padding-right:17px;border-right:1px solid #b6bab1}
+.name{gap:17px}
 h1{font:700 clamp(26px,2.48vw,41px)/1.25 var(--song);letter-spacing:.06em;margin:0}
 #year{font:normal clamp(24px,2.35vw,38px)/1 var(--num);color:var(--accent)}#year:after{content:" 年";font:17px var(--song)}
 .actions{gap:18px;color:var(--sub);font-size:13px}.switch{border:1px solid #b0b5aa;border-radius:4px;overflow:hidden}
@@ -83,30 +79,25 @@ h2{font:700 17px/1.35 var(--song);letter-spacing:.03em;margin:0}
 .detail{background:var(--wash);margin-top:15px;padding:12px 14px 13px;min-height:94px;font-size:13px}
 .rhead{gap:5px;color:var(--accent);font-weight:bold;margin-bottom:5px}
 .detail .desc{font-size:12px;line-height:1.75;color:#465353;overflow-wrap:anywhere}
-.foot{border-top:1px solid #abb3ad;margin:19px 0 0;padding:14px 0 19px;color:var(--sub);font-size:12px;gap:12px;flex-wrap:wrap}
-.credits{flex-wrap:wrap;gap:7px}.foot a,dialog a{border-bottom:1px dotted #8d9993}
-.foot button{color:var(--accent);font-weight:600}
-dialog{border:1px solid var(--line);width:min(545px,92vw);max-height:85vh;color:var(--ink);padding:24px 28px;background:var(--paper);font:14px/1.8 var(--sans)}
-dialog::backdrop{background:#26363970}dialog h2{font-size:23px}dialog p{margin:12px 0}dialog h3{font:700 16px var(--song);margin:16px 0 4px;color:var(--accent)}
 #tip{position:fixed;pointer-events:none;background:#fffef9;border:1px solid #b7beb5;border-top:2px solid var(--accent);padding:9px 13px;box-shadow:0 3px 14px #1423201c;max-width:min(265px,80vw);font-size:13px;z-index:10;white-space:pre-line;overflow-wrap:anywhere}
-@media(min-width:1520px){.line{font-size:14px}.detail .desc,.summary small,small,.foot{font-size:13px}#plot{height:134px}.line b{font-size:14px}.group{font-size:14px}}
+@media(min-width:1520px){.line{font-size:14px}.detail .desc,.summary small,small{font-size:13px}#plot{height:134px}.line b{font-size:14px}.group{font-size:14px}}
 @media(max-width:1220px){main{grid-template-columns:minmax(0,1fr) 290px;gap:16px}aside{padding-left:14px}.group{gap:8px}.group,.key,.group strong{font-size:12px}.summary b{font-size:22px}.line{font-size:12px;min-height:26px}.line.carbon{grid-template-columns:19px 1.4fr .7fr 56px}.summary{padding:11px 0}.rule{padding-top:10px}#plot{height:92px}.rank{min-height:207px}.detail{margin-top:10px}.tools button{width:27px;height:27px}.switch button{padding:6px 10px}}
-@media(max-width:1000px){body{padding:0 2.8vw}main{grid-template-columns:1fr;gap:17px}aside{border:none;padding:0;display:grid;grid-template-columns:1fr 1fr;align-content:start;column-gap:26px;grid-template-rows:auto auto auto 1fr}.summary{grid-area:1/1}.annual{grid-area:2/1}.rankhead{grid-area:1/2;align-self:start;border-top:2px solid var(--accent);padding-top:12px}.rank{grid-area:1/2/5;margin-top:44px}.detail{grid-area:3/1/5;margin-top:4px}.line{font-size:13px}.group{gap:12px}.right{gap:14px}.name{gap:10px}.num{padding-right:10px}.heading{gap:12px;flex-wrap:wrap}.actions{gap:10px}.tools{top:5px}.chart{padding:12px 0}#legend{padding:10px 0;min-height:48px}}
-@media(max-width:720px){header{height:49px}.brand{font-size:16px;gap:7px}.brand svg{width:26px}.right{font-size:12px;gap:12px}.range,.right .print,.right .current{display:none}h1{font-size:clamp(21px,5.8vw,28px)}#year,.num{font-size:23px}#year:after{font-size:13px}.heading{padding:15px 0 12px;display:block}.actions{margin-top:14px;justify-content:space-between}.switch button{font-size:12px}.chart{min-height:0;padding:10px 0 16px}.tools{flex-direction:row;bottom:4px;top:auto;right:0}.tools button{height:26px;width:28px;border:0;border-right:1px solid var(--line)}.tools button:last-child{border:0}.timeline{gap:15px;margin:12px 0 0}.play{padding:7px 10px;gap:5px}.group{gap:12px}.key{font-size:12px}.track{margin-right:9px}.track button{font-size:11px!important}#legend{gap:8px 15px;justify-content:start}.ramp{min-width:145px;max-width:none}aside{display:flex;flex-direction:column}.rank{margin:0}.summary{padding:12px 4px}.rankhead{align-self:stretch;border-top:1px solid var(--line)}.line{min-height:33px;font-size:14px}.detail{margin-top:12px}.summary b{font-size:24px}#plot{height:111px}.foot{padding:10px 0 20px;margin-top:12px;font-size:11px}.credits{gap:4px}.rank .carbon{grid-template-columns:22px 1.2fr 1fr 66px}}
-@media(max-width:460px){.key,.group strong,.group .thin{font-size:11px}.group{gap:8px}.right button svg{display:none}.right{gap:9px}.brand{letter-spacing:.03em}#legend .thin{font-size:11px}.swatchtitle{width:100%}#steps button:nth-child(4n+3){font-size:0!important}.heading .name{gap:9px}.choice{font-size:12px}}
+@media(max-width:1000px){body{padding:0 2.8vw}main{grid-template-columns:1fr;gap:17px}aside{border:none;padding:0;display:grid;grid-template-columns:1fr 1fr;align-content:start;column-gap:26px;grid-template-rows:auto auto auto 1fr}.summary{grid-area:1/1}.annual{grid-area:2/1}.rankhead{grid-area:1/2;align-self:start;border-top:2px solid var(--accent);padding-top:12px}.rank{grid-area:1/2/5;margin-top:44px}.detail{grid-area:3/1/5;margin-top:4px}.line{font-size:13px}.group{gap:12px}.name{gap:10px}.heading{gap:12px;flex-wrap:wrap}.actions{gap:10px}.tools{top:5px}.chart{padding:12px 0}#legend{padding:10px 0;min-height:48px}}
+@media(max-width:720px){h1{font-size:clamp(21px,5.8vw,28px)}#year{font-size:23px}#year:after{font-size:13px}.heading{padding:15px 0 12px;display:block}.actions{margin-top:14px;justify-content:space-between}.switch button{font-size:12px}.chart{min-height:0;padding:10px 0 16px}.tools{flex-direction:row;bottom:4px;top:auto;right:0}.tools button{height:26px;width:28px;border:0;border-right:1px solid var(--line)}.tools button:last-child{border:0}.timeline{gap:15px;margin:12px 0 0}.play{padding:7px 10px;gap:5px}.group{gap:12px}.key{font-size:12px}.track{margin-right:9px}.track button{font-size:11px!important}#legend{gap:8px 15px;justify-content:start}.ramp{min-width:145px;max-width:none}aside{display:flex;flex-direction:column}.rank{margin:0}.summary{padding:12px 4px}.rankhead{align-self:stretch;border-top:1px solid var(--line)}.line{min-height:33px;font-size:14px}.detail{margin-top:12px}.summary b{font-size:24px}#plot{height:111px}.credits{gap:4px}.rank .carbon{grid-template-columns:22px 1.2fr 1fr 66px}}
+@media(max-width:460px){.key,.group strong,.group .thin{font-size:11px}.group{gap:8px}#legend .thin{font-size:11px}.swatchtitle{width:100%}#steps button:nth-child(4n+3){font-size:0!important}.heading .name{gap:9px}.choice{font-size:12px}}
 @media(min-width:1001px) and (max-height:820px){
- header{height:46px}.heading{padding:13px 0}.chart{padding:2px 0}.summary{padding:8px 0}.rule{padding:8px 0 4px}.rank{min-height:201px}.line{min-height:25px}#plot{height:87px;margin-bottom:7px}.detail{margin-top:8px;padding:8px 12px;min-height:83px}#legend{padding:8px 0;min-height:46px}.timeline{margin:10px 0 2px}.foot{margin-top:11px;padding:8px 0}
+ .heading{padding:13px 0}.chart{padding:2px 0}.summary{padding:8px 0}.rule{padding:8px 0 4px}.rank{min-height:201px}.line{min-height:25px}#plot{height:87px;margin-bottom:7px}.detail{margin-top:8px;padding:8px 12px;min-height:83px}#legend{padding:8px 0;min-height:46px}.timeline{margin:10px 0 2px}
  }
- @media(max-width:500px){.tools{bottom:0}.chart{padding-bottom:22px}.tools button{height:24px;width:27px}.tools{z-index:2}.timeline{gap:13px}.summary small{font-size:11px}.num{font-size:20px}#year{font-size:21px}.name h1{letter-spacing:.015em}.right{gap:9px}.choice{gap:3px}}
- @media(max-width:370px){.brand{font-size:14px}.right{font-size:11px}.brand svg{width:21px}.switch button{padding:5px 6px}.heading .name{gap:6px}.num{padding-right:6px}#year{font-size:19px}#year:after{font-size:11px}.group{gap:6px}}
+ @media(max-width:500px){.tools{bottom:0}.chart{padding-bottom:22px}.tools button{height:24px;width:27px}.tools{z-index:2}.timeline{gap:13px}.summary small{font-size:11px}#year{font-size:21px}.name h1{letter-spacing:.015em}.choice{gap:3px}}
+ @media(max-width:370px){.switch button{padding:5px 6px}.heading .name{gap:6px}#year{font-size:19px}#year:after{font-size:11px}.group{gap:6px}}
  @page{size:A4 landscape;margin:9mm}
-@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:#fff;padding:0;max-width:none}header{height:40px}.right,.tools,.timeline,.foot button,#tip,dialog,.switch button[aria-pressed=false]{display:none}.switch{border:0}.switch button[aria-pressed=true]{color:var(--ink);background:none}main{display:grid;grid-template-columns:1fr 270px;gap:16px}aside{display:flex;flex-direction:column;padding-left:12px;border-left:1px solid var(--line)}.rank{margin-top:0}.heading{padding:12px 0}.chart{padding:0}.summary{padding:8px 0}.detail{min-height:75px}.foot{margin-top:10px}.rankhead{align-self:stretch}.line{min-height:24px}.group{gap:8px}}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:#fff;padding:0;max-width:none}.tools,.timeline,#tip,.switch button[aria-pressed=false]{display:none}.switch{border:0}.switch button[aria-pressed=true]{color:var(--ink);background:none}main{display:grid;grid-template-columns:1fr 270px;gap:16px}aside{display:flex;flex-direction:column;padding-left:12px;border-left:1px solid var(--line)}.rank{margin-top:0}.heading{padding:12px 0}.chart{padding:0}.summary{padding:8px 0}.detail{min-height:75px}.rankhead{align-self:stretch}.line{min-height:24px}.group{gap:8px}}
+body{padding-bottom:clamp(14px,2.4vw,36px)}
+@media print{body{padding:0}}
 </style></head>
 <body>
-<header><a class="brand" id="home"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="18" cy="18" r="16"/><g transform="rotate(-23 18 18)"><ellipse cx="18" cy="18" rx="9" ry="16"/><path d="M2 18h32M18 2v32M4.4 9.6q13.6 5.2 27.2 0M4.4 26.4q13.6-5.2 27.2 0"/></g></svg> 世界专题地图集<span class="range">2000 – 2024</span></a>
-<div class="right"><a class="online " href="../earthquake/">强震</a><a class="online current" href="../carbon/">碳排放</a><button id="download" class="online"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2V16M6 10l6 6 6-6M3 16v5h18v-5"/></svg>离线版</button><button class="print" onclick="print()">打印</button><button onclick="$('notes').showModal()">制图说明</button></div></header>
-<div class="heading"><div class="name"><span class="num">02</span><h1>全球碳排放分布图</h1><span id="year">2024</span></div>
-<div class="actions"><label class="choice" id="plateSwitch"><input id="plateCheck" type="checkbox" checked>板块边界</label><div id="modes" class="switch" role="group" aria-label="专题指标"></div></div></div>
+<div class="heading"><div class="name"><h1>全球碳排放分布图</h1><span id="year">2024</span></div>
+<div class="actions"><label class="choice" id="plateSwitch" ><input id="plateCheck" type="checkbox" checked>板块边界</label><div id="modes" class="switch" role="group" aria-label="专题指标"></div></div></div>
 <main><section class="sheet" aria-label="地图与图例">
 <div class="chart">
 <svg id="map" viewBox="-34 -23 1068 539" role="img" aria-label="全球碳排放分布图">
@@ -124,11 +115,6 @@ dialog::backdrop{background:#26363970}dialog h2{font-size:23px}dialog p{margin:1
 <aside><div class="summary" id="summary"></div><div class="annual"><div class="rule"><h2 id="annualTitle"></h2><small id="annualUnit"></small></div><svg id="plot" aria-label="历年统计"></svg></div>
 <div class="rule rankhead"><h2 id="rankTitle"></h2><small id="rankUnit"></small></div><div id="rank" class="rank"></div>
 <div id="detail" class="detail" aria-live="polite"></div></aside></main>
-<div class="foot"><div class="credits">碳排放 <a href="https://github.com/owid/co2-data">Our World in Data</a> · Global Carbon Budget　底图 <a href="https://www.naturalearthdata.com/">Natural Earth</a></div><span>Equal Earth 等积投影　·　中央经线 0°</span><button onclick="$('notes').showModal()">数据与读图说明 ↗</button></div>
-<dialog id="notes"><div class="rule" style="border:0;padding-top:0"><h2>数据与读图说明</h2><button onclick="$('notes').close()" style="font-size:22px" aria-label="关闭">×</button></div>
-<p>拖动时间轴或点击年度统计柱可切换年份。用滚轮或加减按钮缩放，拖动地图平移。点击图上符号或排行条目查看详情。</p>
-<h3>人均排放与排放总量</h3>按人均排放量分级设色，颜色越深表示人均排放量越高。色带标注各级下限，最深一级为每人 15 吨及以上。个别小岛用同色小点代替。切换至排放总量时，圆面积与总量成正比，圆心位于国家或地区代表点，不表示排放源位置。符号重叠时可放大查看。各年的分级和圆面积比例保持不变。<h3>统计范围</h3>使用 <a href="https://github.com/owid/co2-data">Our World in Data</a> 整理的 Global Carbon Budget 数据，采用 2000—2024 年化石燃料与工业 CO₂ 排放量及人均排放量，按生产地统计，不含土地利用变化。全球统计取自原表 World 行，包含国际运输。国家和地区计数及前八名基于当年所选指标有数据且有 ISO 代码的记录。
-<h3>地图与比例尺</h3>采用 Equal Earth 等积投影，中央经线为 0°。经纬网间隔为 30°，比例尺仅供在赤道上沿东西方向量距。<a href="https://www.naturalearthdata.com/">Natural Earth</a> 1∶5 000 万底图经简化和重投影，部分岛屿与边界细节省略。<p>本页内嵌地图与统计数据，可离线浏览。访问资料来源需要网络。</p></dialog>
 <div id="tip" hidden></div>
 <script>
 'use strict'
@@ -145,10 +131,6 @@ const byYear=E?years.map(y=>D.filter(r=>Number(r[0].slice(0,4))===y).sort((a,b)=
 const mag=r=>r[4].toFixed(1),size=m=>3.6+Math.pow(m-6,1.53)*2.3, bubble=v=>Math.sqrt(v)*.338
 const svgText=(x,y,s,n=12,fill='#536669',attr='')=>'<text x="'+x+'" y="'+y+'" font-size="'+n+'" fill="'+fill+'" '+attr+'>'+esc(s)+'</text>'
 const ring=(x,y,r,attr)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" '+attr+'/>'
-const far=location.protocol==='https:'||location.protocol==='http:'
-if(far)$('home').href='../'
-else{document.querySelectorAll('.online').forEach(a=>a.hidden=true);$('home').style.cursor='default'}
-$('download').onclick=()=>{const a=document.createElement('a');a.href=new URL('index.html',location.href).href;a.download=E?'全球强震分布图.html':'全球碳排放分布图.html';a.click()}
 $('plateSwitch').hidden=!E
 $('plateCheck').onchange=()=>{$('plates').style.display=$('plateCheck').checked?'':'none';legend()}
 for(let id of ['sea','frame'])$(id).setAttribute('d',outline)
